@@ -1,3 +1,3 @@
 # 0.1.0
 
-Initial independent protocol/contacts implementation. Public entry points, examples, provider contracts and deterministic regressions. Existing-app adoption is deferred to explicitly authorized Milestone 2.
+Initial Git release of the independent contacts subsystem, including provider-native synchronization and mutation contracts, recipient suggestions and the public API example. Uses versioned DAV and Graph Git releases.

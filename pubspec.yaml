@@ -6,9 +6,15 @@ environment:
   sdk: ^3.13.4
 dependencies:
   busystack_dav:
-    path: ../busystack_dav
+    git:
+      url: https://github.com/busystack/busystack_dav.git
+      tag_pattern: v{{version}}
+    version: ^0.1.0
   busystack_graph:
-    path: ../busystack_graph
+    git:
+      url: https://github.com/busystack/busystack_graph.git
+      tag_pattern: v{{version}}
+    version: ^0.1.0
   googleapis: 17.0.0
   http: 1.6.0
   crypto: 3.0.7

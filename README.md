@@ -16,12 +16,32 @@ Recipient suggestions page through cached matching projections in one read trans
 
 Read retries are bounded and owned by the directory; transports do not multiply them. Account serialization and a three-account concurrency bound are independent from UI frames. Large JSON/vCard parsing uses isolates. Photos are lazy, bounded to 2 MiB and use public HTTPS downloads without forwarding account tokens to photo hosts.
 
+## Installation
+
+Add the Git dependency to your application's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  busystack_contacts:
+    git:
+      url: https://github.com/busystack/busystack_contacts.git
+      tag_pattern: v{{version}}
+    version: ^0.1.0
+```
+
+Run `dart pub get` or `flutter pub get` and commit the consumer lockfile. Pub resolves DAV and Graph from their Git releases through Contacts.
+
+## Development
+
+Use Dart 3.14.0 for release verification. The project lockfile records the exact DAV and Graph commits.
+
 ```
 dart pub get --enforce-lockfile
+dart pub get --offline --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test example
 dart analyze
 dart test
 dart run example/main.dart
 ```
 
-Requires Dart 3.13.4. `main` is the authoritative development branch at `https://github.com/busystack/busystack_contacts.git`. Consumers use sibling path dependencies and pin an exact tested commit from `main` in `tool/shared_dependencies.json`; run their `tool/checkout_shared_dependencies.py` before dependency resolution. Local dependencies are exactly `../busystack_dav` and `../busystack_graph`; this package's manifest pins their unchanged source trees at their current `main` commits. The four-target source archive recreates that layout. A publishable release replaces those two paths with exact hosted versions of the same packages after owner authorization; no publication occurred. See BusyCards' provider references and delivery report for supported endpoint limitations, fixtures, durable-store measurements and unavailable live/native gates. Apache-2.0.
+Licensed under Apache-2.0. See [Releasing](docs/releasing.md) for the release process.
